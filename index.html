@@ -53,6 +53,9 @@
       "alumniOf": [
         { "@type": "CollegeOrUniversity", "name": "Universidad de Buenos Aires" },
         { "@type": "EducationalOrganization", "name": "FLACSO" }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/leandro-gabriel-antonielli-51997a123"
       ]
     },
     {
@@ -252,7 +255,12 @@ a { color: var(--teal-mid); }
   margin-bottom: 0.85rem;
   max-width: 100%;
 }
-.hero-actions { margin-top: 0.15rem; }
+.hero-actions {
+  margin-top: 0.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
 .btn-wa {
   display: inline-flex;
   align-items: center;
@@ -676,7 +684,8 @@ a { color: var(--teal-mid); }
   flex-shrink: 0;
   background: var(--teal-light);
 }
-.cb-amber { background: var(--amber-light) !important; }
+.cb-in { color: var(--teal-dark); }
+.cb-in svg { width: 22px; height: 22px; display: block; }
 .contact-btn .cb-body strong {
   display: block;
   font-size: 0.95rem;
@@ -698,6 +707,111 @@ a { color: var(--teal-mid); }
   font-size: 0.95rem;
 }
 
+
+/* ─── CV ───────────────────────────────────────────── */
+.cv-section { padding-top: 1.15rem; }
+.cv-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.8rem 1rem;
+  margin-bottom: 0.85rem;
+}
+.cv-head .section-title { margin-bottom: 0; }
+.cv-meta {
+  font-size: 0.82rem;
+  color: var(--ink-light);
+  margin: 0.15rem 0 0;
+}
+.cv-sheet {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 1rem 0.95rem 1.05rem;
+}
+.cv-lead {
+  color: var(--ink-light);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin: 0 0 1rem;
+}
+.cv-lead strong { color: var(--ink); font-weight: 600; }
+.cv-grid {
+  display: grid;
+  gap: 1.05rem;
+}
+.cv-block h3 {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 0 0 0.35rem;
+}
+.cv-list {
+  list-style: none;
+  margin: 0;
+}
+.cv-item {
+  display: grid;
+  grid-template-columns: 7.4rem 1fr;
+  gap: 0.15rem 0.7rem;
+  padding: 0.42rem 0;
+  border-top: 1px solid rgba(27, 79, 78, 0.08);
+}
+.cv-item:first-child { border-top: 0; padding-top: 0.15rem; }
+.cv-when {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--teal-mid);
+  line-height: 1.35;
+  padding-top: 0.12rem;
+}
+.cv-role { margin: 0; }
+.cv-role strong {
+  display: block;
+  color: var(--teal-dark);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.cv-role span {
+  display: block;
+  color: var(--ink-light);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.cv-note {
+  margin: 0.35rem 0 0;
+  color: var(--ink-light);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.cv-awards { list-style: none; margin: 0; }
+.cv-awards li {
+  padding: 0.42rem 0;
+  border-top: 1px solid rgba(27, 79, 78, 0.08);
+  color: var(--ink-light);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.cv-awards li:first-child { border-top: 0; padding-top: 0.1rem; }
+.cv-awards strong { color: var(--teal-dark); font-weight: 600; }
+.cv-chips { margin-top: 0.95rem; }
+.cv-block-next { margin-top: 1rem; }
+
+@media (min-width: 700px) {
+  .cv-section { padding-top: 1.8rem; }
+  .cv-sheet { padding: 1.35rem 1.4rem 1.3rem; }
+  .cv-grid { grid-template-columns: 1.15fr 0.85fr; gap: 1.4rem 1.6rem; align-items: start; }
+}
+@media print {
+  .cv-section { padding: 0; background: white; }
+  .cv-sheet { box-shadow: none; border-radius: 0; }
+  .cv-item, .cv-awards li { break-inside: avoid; }
+}
 /* ─── FAB ──────────────────────────────────────────── */
 .fab {
   position: fixed;
@@ -755,6 +869,7 @@ a { color: var(--teal-mid); }
     background: var(--white);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
     justify-content: center;
+    flex-wrap: wrap;
     gap: 0.35rem;
   }
   .nav-btn {
@@ -830,6 +945,10 @@ a { color: var(--teal-mid); }
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           Escribime por WhatsApp
         </a>
+        <a class="btn-wa" href="https://www.linkedin.com/in/leandro-gabriel-antonielli-51997a123" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg>
+          LinkedIn
+        </a>
       </div>
     </div>
   </div>
@@ -837,6 +956,11 @@ a { color: var(--teal-mid); }
 
 <!-- ═══ NAV ════════════════════════════════════════════════ -->
 <nav class="site-nav" aria-label="Secciones del sitio">
+  <a class="nav-btn" href="#curriculum" data-section="curriculum">
+    <span class="nav-icon" aria-hidden="true">📄</span>
+    <span class="nav-label-sm">CV</span>
+    <span class="nav-label-lg">Curriculum</span>
+  </a>
   <a class="nav-btn" href="#quien-soy" data-section="quien-soy">
     <span class="nav-icon" aria-hidden="true">👤</span>
     <span class="nav-label-sm">Quién soy</span>
@@ -865,6 +989,177 @@ a { color: var(--teal-mid); }
 </nav>
 
 <main id="contenido">
+
+<!-- CV abreviado. Fuente: Google Doc "Antonielli. CV Actualizado. Noviembre 2026" (1DsDKJ-tdsBczN_H5Kub393dZYWFkzj9FSZzPmZzW5rE). Publicado en el sitio: 2026-12-27. -->
+<section id="curriculum" class="section alt cv-section" aria-labelledby="tit-cv">
+  <div class="wrap">
+    <div class="cv-head">
+      <div>
+        <p class="section-kicker">Curriculum vitae</p>
+        <h2 class="section-title" id="tit-cv">Trayectoria<span></span></h2>
+        <p class="cv-meta">Leandro Gabriel Antonielli · MN 166947 · Villa Crespo, CABA</p>
+      </div>
+      <a class="btn-wa btn-wa-solid" href="https://www.linkedin.com/in/leandro-gabriel-antonielli-51997a123" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+    <div class="cv-sheet">
+      <p class="cv-lead">Médico especialista en <strong>Medicina General y Familiar</strong>, con ejercicio en <strong>cuidados paliativos</strong> domiciliarios y ambulatorios. Trabaja con equipos de CEMIC, ChadMedicine, PalCare y CareHome/NutriHome: seguimiento en domicilio, interconsultas, manejo del dolor y pacientes de hospice. Posgrado en Cuidados Paliativos (FLACSO, 2026). Docencia universitaria y de residencia, investigación comunitaria premiada y coordinación de equipos.</p>
+      <div class="cv-grid">
+        <div>
+          <div class="cv-block">
+            <h3>Cuidados paliativos</h3>
+            <ul class="cv-list">
+              <li class="cv-item">
+                <p class="cv-when">Mar 2026 – act.</p>
+                <p class="cv-role"><strong>ChadMedicine</strong><span>Médico de cuidados paliativos. Seguimiento domiciliario.</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">Dic 2025 – act.</p>
+                <p class="cv-role"><strong>CEMIC</strong><span>Cuidados paliativos. Domicilio, interconsultas en internación y dolor crónico.</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">Jun 2025 – act.</p>
+                <p class="cv-role"><strong>PalCare</strong><span>Médico de cuidados paliativos. Seguimiento domiciliario.</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">Ene 2024 – act.</p>
+                <p class="cv-role"><strong>CareHome / NutriHome</strong><span>Médico de cuidados paliativos. Seguimiento domiciliario.</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">Nov 2024 – Jun 2025</p>
+                <p class="cv-role"><strong>Centro Gallego de Buenos Aires</strong><span>Atención ambulatoria, hospice, interconsultas y manejo del dolor.</span></p>
+              </li>
+            </ul>
+          </div>
+          <div class="cv-block cv-block-next">
+            <h3>Clínica y docencia</h3>
+            <ul class="cv-list">
+              <li class="cv-item">
+                <p class="cv-when">2025 – act.</p>
+                <p class="cv-role"><strong>Universidad de Buenos Aires</strong><span>Profesor titular de Cuidados Paliativos, Salud Sexual Integral e Investigación 1. Carrera de Especialista en Medicina General y Familiar.</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">Ago 2024 – act.</p>
+                <p class="cv-role"><strong>Hospital Piñero, CeSAC 24</strong><span>Médico de planta, Medicina General y Familiar.</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">2022 – Ago 2024</p>
+                <p class="cv-role"><strong>Hospital Piñero, CeSAC 24</strong><span>Jefe e instructor de residentes de Medicina General y Familiar (ciclos 2022-2023 y 2023-2024).</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">Ene 2021 – Ago 2024</p>
+                <p class="cv-role"><strong>SwissMedical, Barrio Norte</strong><span>Médico de guardia de demanda espontánea de adultos.</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">Mar 2020 – 2023</p>
+                <p class="cv-role"><strong>ChadMedicine</strong><span>Internación domiciliaria y seguimiento de pacientes COVID-19 y post-COVID-19.</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">2018 – 2022</p>
+                <p class="cv-role"><strong>Hospital Piñero, CeSAC 24</strong><span>Residente de Medicina General y Familiar.</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">2015 – 2019</p>
+                <p class="cv-role"><strong>UBA, Instituto Leloir e Instituto Aula Magna</strong><span>Docente de Fisiología cardiovascular y respiratoria.</span></p>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="cv-block">
+            <h3>Formación</h3>
+            <ul class="cv-list">
+              <li class="cv-item">
+                <p class="cv-when">2026</p>
+                <p class="cv-role"><strong>Posgrado en Cuidados Paliativos</strong><span>FLACSO Argentina · 220 hs. Posgrado interdisciplinario.</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">2018 – 2022</p>
+                <p class="cv-role"><strong>Especialista en Medicina General y Familiar</strong><span>Residencia completa. CeSAC 24, Hospital Piñero.</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">2017</p>
+                <p class="cv-role"><strong>Médico · Universidad de Buenos Aires</strong><span>Facultad de Medicina. Egreso 27/11/2017. Promedio 8,28, con honores.</span></p>
+              </li>
+            </ul>
+          </div>
+          <div class="cv-block cv-block-next">
+            <h3>Capacitación en paliativos</h3>
+            <ul class="cv-list">
+              <li class="cv-item">
+                <p class="cv-when">2026</p>
+                <p class="cv-role"><strong>XII Encuentro Nacional de Cuidados Paliativos</strong><span>Mar del Plata · asistente.</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">2025</p>
+                <p class="cv-role"><strong>Curso intensivo de cuidados paliativos</strong><span>EduKabi · 50 hs.</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">2024</p>
+                <p class="cv-role"><strong>Paliativos para MGyF en el primer nivel</strong><span>Coordinación de MGyF, GCBA · 60 hs.</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">2024</p>
+                <p class="cv-role"><strong>XI Encuentro Nacional de Cuidados Paliativos</strong><span>Tandil · 24 hs.</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">2021</p>
+                <p class="cv-role"><strong>Introducción a los cuidados paliativos</strong><span>Instituto Nacional del Cáncer · 24 hs.</span></p>
+              </li>
+            </ul>
+          </div>
+          <div class="cv-block cv-block-next">
+            <h3>Otra formación</h3>
+            <ul class="cv-list">
+              <li class="cv-item">
+                <p class="cv-when">2019</p>
+                <p class="cv-role"><strong>Imágenes para médicos generales</strong><span>Academia Nacional de Medicina · 624 hs · mención especial.</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">2023</p>
+                <p class="cv-role"><strong>Metodología de investigación en salud</strong><span>GCBA · 220 hs.</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">2022</p>
+                <p class="cv-role"><strong>APS en tiempos de pandemia</strong><span>CeSAC 24 · 252 hs.</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">2023</p>
+                <p class="cv-role"><strong>Curso docente: comunidad y epidemiología</strong><span>GCBA · nivel 1 · 120 hs.</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">2021</p>
+                <p class="cv-role"><strong>Tratamiento del tabaquismo</strong><span>Ministerio de Salud de la Nación · 88 hs.</span></p>
+              </li>
+              <li class="cv-item">
+                <p class="cv-when">2020</p>
+                <p class="cv-role"><strong>ACLS</strong><span>American Heart Association.</span></p>
+              </li>
+            </ul>
+          </div>
+          <div class="cv-block cv-block-next">
+            <h3>Investigación y premios</h3>
+            <ul class="cv-awards">
+              <li><strong>Tercer premio, Clínica ampliada.</strong> «¿Hasta dónde? Abordajes de salud mental por médiques generalistas en el primer nivel». Congreso FAMG, Neuquén, 2023. Coautor.</li>
+              <li><strong>Tercer premio, Epidemiología.</strong> «Detrás de una puerta: análisis de situación de salud del Barrio Fátima, CABA». Congreso FAMG, Tucumán, 2019. Coautor.</li>
+              <li><strong>Comunicación y población migrante.</strong> «Dependerá de uno. Barreras de comunicación en el consultorio del CeSAC 24». Congreso FAMG. Coautor.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="info-chips cv-chips">
+        <span class="chip">Domicilio paliativo y manejo del dolor</span>
+        <span class="chip">Docencia de residentes y de grado</span>
+        <span class="chip">Investigación comunitaria</span>
+        <span class="chip">Inglés intermedio</span>
+        <span class="chip">IA aplicada al trabajo clínico</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <!-- QUIÉN SOY -->
 <section id="quien-soy" class="section" aria-labelledby="tit-quien">
@@ -1199,6 +1494,13 @@ a { color: var(--teal-mid); }
           <span>+54 9 11 3020-1708</span>
         </div>
       </a>
+      <a href="https://www.linkedin.com/in/leandro-gabriel-antonielli-51997a123" target="_blank" rel="noopener noreferrer" class="contact-btn">
+        <div class="cb-icon cb-in" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg></div>
+        <div class="cb-body">
+          <strong>LinkedIn</strong>
+          <span>Leandro Gabriel Antonielli</span>
+        </div>
+      </a>
       <a href="mailto:leandroantonielli@gmail.com" class="contact-btn">
         <div class="cb-icon" aria-hidden="true">📧</div>
         <div class="cb-body">
@@ -1235,7 +1537,7 @@ a { color: var(--teal-mid); }
 (function () {
   var navLinks = document.querySelectorAll(".site-nav .nav-btn");
   var tabLinks = document.querySelectorAll(".tab-link");
-  var sectionIds = ["quien-soy", "paliativos", "medicina-general", "como-consultar", "contacto"];
+  var sectionIds = ["curriculum", "quien-soy", "paliativos", "medicina-general", "como-consultar", "contacto"];
   var palIds = ["que-son", "a-quienes", "que-hacemos"];
 
   function setCurrent(id) {
@@ -1303,7 +1605,7 @@ a { color: var(--teal-mid); }
     });
   }
 
-  setCurrent("quien-soy");
+  setCurrent("curriculum");
   jumpToHash();
   window.addEventListener("load", jumpToHash);
   window.addEventListener("scroll", function () {
